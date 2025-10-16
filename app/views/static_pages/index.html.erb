@@ -1,0 +1,25 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Static pages" %>
+
+<h1>Static pages</h1>
+  
+
+
+
+  <%= simple_form_for :static_page, url: static_pages_path, data: {turbo: false}, method: :get do |f|%>
+
+    <%= f.input :id, label: 'Your Collection ID', collection: @pexels_id, selected: @pexels_id.first %>
+    <%= f.button :submit%>
+  <%end%>
+<div id="static_pages">
+  <% @static_pages.each do |static_page| %>
+    <%= render static_page %>
+    <p>
+      <%= link_to "Show this static page", static_page %>
+      
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New static page", new_static_page_path %>
