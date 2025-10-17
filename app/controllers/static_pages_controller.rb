@@ -5,15 +5,19 @@ class StaticPagesController < ApplicationController
   def index
     @static_pages = StaticPage.all
     if params[:static_page].present?
-      id = params[:static_page][:id]
-      title_arr = @pexels_id.find { |title, val| val == id }
-      title = title_arr.first
-      redirect_to "https://www.pexels.com/collections/#{title}-#{id}/", allow_other_host: true
+      @id = params[:static_page][:id]
+      # @new_collections = @client.collections["#{id}", type: "photos"].media
+      new_page = StaticPage.find_or_create_by!(pageid: @id)
+      new_page.pageid = @id
+      @new_collections = @client.collections["#{@id}", type: "photos"].media
+      redirect_to new_page
     end
   end
 
   # GET /static_pages/1 or /static_pages/1.json
   def show
+    page_id = StaticPage.find(params[:id]).pageid
+    @new_collections = @client.collections["#{page_id}", type: "photos"].media
   end
 
   # GET /static_pages/new

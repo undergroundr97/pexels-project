@@ -1,2 +1,9 @@
 <div id="<%= dom_id static_page %>">
+    <%if !@new_collections.nil?%>
+    <% @new_collections.each do |photo| %> 
+    <div class='photo'>
+      <img src="<%=photo.src['original']%>" alt="" width="500px" height="500px"> 
+    </div>   
+    <%end%> 
+  <%end%>
 </div>
