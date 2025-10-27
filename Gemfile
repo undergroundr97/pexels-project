@@ -66,4 +66,4 @@ gem "pexels", "~> 0.5.0"
 
 gem "figaro", "~> 1.3"
 
-gem "simple_form", "~> 5.3"
+gem "simple_form", "~> 5.4"
